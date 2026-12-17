@@ -22,8 +22,8 @@ class WorkoutService:
         query = "SELECT id, name, muscle_group FROM exercises WHERE 1=1"
         params = []
         if search:
-            query += " AND LOWER(name) LIKE ?"
-            params.append(f"%{search.lower()}%")
+            query += " AND name LIKE ?"
+            params.append(f"%{search}%")
         if muscle_group:
             query += " AND LOWER(muscle_group) = ?"
             params.append(muscle_group.lower())
@@ -79,8 +79,15 @@ class WorkoutService:
         """, (exercise_id,))
 
         if not rows:
-            return {"records": [], "summary": "Нет данных для расчета динамики."}
-
+            return {
+                "records": [],
+                "summary": "Нет данных для расчета динамики.",
+                "first_weight": 0,
+                "last_weight": 0,
+                "max_weight": 0,
+                "weight_diff": 0,
+                "total_sessions": 0,
+            }
         history = []
         for date, weight, reps, sets in rows:
             res = WorkoutResult(workout_id=0, exercise_id=exercise_id, weight=weight, reps=reps, sets=sets)
