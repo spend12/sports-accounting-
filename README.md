@@ -18,4 +18,4 @@
   - **python main.py**
 
 ## Тестирование
-  python -m pytest
+  - **python -m pytest**
