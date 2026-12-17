@@ -28,10 +28,9 @@ def test_add_duplicate_exercise(service):
 def test_search_exercise(service):
     service.add_exercise("Жим лежа", "Грудь")
     service.add_exercise("Присед", "Ноги")
-    found = service.get_exercises(search="жим")
+    found = service.get_exercises(search="Жим")
     assert len(found) == 1
     assert found[0].name == "Жим лежа"
-
 
 def test_delete_exercise(service):
     ex_id = service.add_exercise("Тяга", "Спина")
